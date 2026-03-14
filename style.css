@@ -1,0 +1,528 @@
+/* =========================================
+   BENTO BOX PREMIUM PORTFOLIO CSS
+   Provides a vibrant, glassmorphic layout
+========================================= */
+
+:root {
+    --bg-base: #f4f4f5;
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+
+    /* Accents & Typography */
+    --accent: #ff4d4f;
+    --font-primary: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --border-radius: 30px;
+    --box-padding: 2.5rem;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    overflow-x: hidden;
+}
+
+p, span, h1, h2, h3, a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   ANIMATED FLUID BACKGROUND
+========================================= */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: #e9ecef; /* Soft modern gray backdrop */
+}
+
+.color-blob {
+    position: absolute;
+    filter: blur(120px);
+    opacity: 0.6;
+    border-radius: 50%;
+    animation: drift 20s infinite ease-in-out alternate;
+}
+
+.blob-red {
+    background: #ff9a9e;
+    width: 600px;
+    height: 600px;
+    top: -10%;
+    left: -10%;
+}
+
+.blob-blue {
+    background: #a1c4fd;
+    width: 500px;
+    height: 500px;
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+.blob-yellow {
+    background: #fdfbfb;
+    width: 700px;
+    height: 700px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+}
+
+.blob-green {
+    background: #84fab0;
+    width: 400px;
+    height: 400px;
+    top: 20%;
+    right: 20%;
+    animation-delay: -15s;
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -60px) scale(1.1); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* =========================================
+   BENTO GRID LAYOUT
+========================================= */
+.bento-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 220px);
+    gap: 1.5rem;
+    max-width: 1300px;
+    width: 100%;
+}
+
+.bento-item {
+    border-radius: var(--border-radius);
+    padding: var(--box-padding);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.bento-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px 0 rgba(31, 38, 135, 0.1);
+}
+
+.p-0 {
+    padding: 0 !important;
+}
+
+/* Glassmorphism utility */
+.custom-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Specific Box Placements */
+.box-intro { grid-column: span 2; grid-row: span 2; justify-content: center; }
+.box-profile { grid-column: span 1; grid-row: span 2; }
+.box-location { grid-column: span 1; grid-row: span 1; justify-content: center; align-items: flex-start; }
+.box-social { grid-column: span 1; grid-row: span 1; display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem; }
+.box-stats { grid-column: span 1; grid-row: span 1; justify-content: center; align-items: center; text-align: center; }
+.box-certificates { grid-column: span 1; grid-row: span 1; justify-content: center; align-items: center; text-align: center; }
+.box-skills { grid-column: span 2; grid-row: span 1; justify-content: center; }
+.box-project-1 { grid-column: span 1; grid-row: span 2; }
+.box-project-2 { grid-column: span 1; grid-row: span 2; }
+.box-education { grid-column: span 2; grid-row: span 1; justify-content: center; }
+.box-soft-skills { grid-column: span 2; grid-row: span 1; justify-content: center; }
+.box-contact { grid-column: span 4; grid-row: span 1; flex-direction: row; align-items: center; justify-content: space-between; background: #18181b; color: white; border: none; }
+
+/* =========================================
+   BOX CONTENT TYPOGRAPHY & ELEMENTS
+========================================= */
+
+/* Intro Box */
+.greeting {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.box-intro h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    letter-spacing: -1px;
+}
+
+.box-intro h1 span {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+/* Profile Image Box */
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.box-profile:hover .profile-img {
+    transform: scale(1.05);
+}
+
+/* Social Box */
+.social-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    flex: 1;
+}
+
+.social-btn:hover {
+    background: #18181b;
+    color: white;
+    border-color: #18181b;
+    transform: scale(1.05);
+}
+
+/* Location Box */
+.icon-wrap i {
+    font-size: 2.2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.box-location h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.box-location p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Skills Box */
+.box-skills h3 {
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.tag:hover {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Stats Box */
+.stat h2 {
+    font-size: 3.5rem;
+    font-family: var(--font-serif);
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stat p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* Certificates Box */
+.box-certificates i {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+.box-certificates h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+.box-certificates p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Education Box */
+.box-education h3 {
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.box-education h3 i {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+.box-education .degree {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+.box-education .edu-date {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+}
+
+/* Soft Skills Box */
+.box-soft-skills h3 {
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.box-soft-skills h3 i {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+/* Projects Boxes */
+.project-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+    color: white;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.project-content h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.box-project-1:hover .project-img,
+.box-project-2:hover .project-img {
+    transform: scale(1.08);
+}
+
+.project-link {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 1.3rem;
+    z-index: 3;
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box-project-1:hover .project-link,
+.box-project-2:hover .project-link {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.project-link:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Contact Box */
+.box-contact {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Adding a subtle glow effect to dark box */
+.box-contact::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,77,79,0.15) 0%, transparent 60%);
+    z-index: 0;
+}
+
+.contact-content, .btn-contact {
+    position: relative;
+    z-index: 1;
+}
+
+.box-contact h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.box-contact p {
+    color: #a1a1aa;
+    font-size: 1.05rem;
+}
+
+.btn-contact {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.1rem 1.8rem;
+    background: white;
+    color: black;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    transform: scale(1.05);
+    background: var(--accent);
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT (MEDIA QUERIES)
+========================================= */
+@media (max-width: 1200px) {
+    .bento-container {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+    }
+    
+    .box-intro { grid-column: span 3; }
+    .box-profile { grid-column: span 2; grid-row: span 2; min-height: 400px; }
+    .box-social { grid-column: span 1; grid-row: span 1; }
+    .box-location { grid-column: span 1; grid-row: span 1; }
+    .box-skills { grid-column: span 3; }
+    .box-stats { grid-column: span 3; min-height: 200px; }
+    .box-certificates { grid-column: span 3; min-height: 200px; }
+    .box-project-1 { grid-column: span 3; min-height: 350px; }
+    .box-project-2 { grid-column: span 3; min-height: 350px; }
+    .box-education { grid-column: span 3; min-height: 200px; }
+    .box-soft-skills { grid-column: span 3; min-height: 200px; }
+    .box-contact { grid-column: span 3; flex-direction: column; align-items: flex-start; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    .bento-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .bento-item {
+        grid-column: span 1 !important;
+        grid-row: auto !important;
+        min-height: 250px;
+        padding: 2rem;
+    }
+    
+    .box-intro h1 { font-size: 2.2rem; }
+    
+    .box-profile { min-height: 350px; }
+    
+    .box-social { min-height: 150px; flex-direction: row; justify-content: space-between; gap: 0.8rem; padding: 1.5rem; }
+    
+    .social-btn { padding: 1rem 0; border-radius: 16px; }
+    
+    .stat h2 { font-size: 3rem; }
+    
+    .box-contact { min-height: auto; }
+}
